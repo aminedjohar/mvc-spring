@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout1}">
+<head>
+    <meta charset="UTF-8">
+    <title>Create Item</title>
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.5/css/bootstrap.min.css}">
+    <style>
+        .creation-container {
+            max-width: 520px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        .creation-card {
+            background: white;
+            border: none;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            padding: 3rem;
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .creation-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        .creation-title {
+            font-size: 2rem;
+            font-weight: 200;
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.75px;
+        }
+
+        .creation-subtitle {
+            font-size: 0.95rem;
+            color: #6c757d;
+            text-align: center;
+            margin-bottom: 2.5rem;
+            font-weight: 400;
+        }
+
+        .input-group {
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .input-label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #495057;
+            margin-bottom: 0.75rem;
+            display: block;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            position: relative;
+        }
+
+        .input-label::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 20px;
+            height: 2px;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            border-radius: 1px;
+        }
+
+        .input-field {
+            border: 2px solid #e9ecef;
+            border-radius: 12px;
+            padding: 1rem 1.25rem;
+            font-size: 1rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            background: #fafafa;
+            width: 100%;
+            position: relative;
+        }
+
+        .input-field:focus {
+            border-color: #4facfe;
+            box-shadow: 0 0 0 4px rgba(79, 172, 254, 0.1);
+            background: white;
+            outline: none;
+            transform: translateY(-1px);
+        }
+
+        .input-field::placeholder {
+            color: #adb5bd;
+            font-weight: 400;
+        }
+
+        .creation-btn {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            border: none;
+            border-radius: 12px;
+            padding: 1rem 2.5rem;
+            font-weight: 600;
+            color: white;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .creation-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.6s;
+        }
+
+        .creation-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 35px rgba(79, 172, 254, 0.4);
+            background: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
+        }
+
+        .creation-btn:hover::before {
+            left: 100%;
+        }
+
+        .creation-btn:active {
+            transform: translateY(-1px);
+        }
+
+        .btn-container {
+            text-align: center;
+            margin-top: 2.5rem;
+        }
+
+        .error-message {
+            color: #e74c3c;
+            font-size: 0.8rem;
+            margin-top: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-icon {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #adb5bd;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            pointer-events: none;
+        }
+
+        .input-field:focus + .form-icon {
+            color: #4facfe;
+        }
+
+        @media (max-width: 576px) {
+            .creation-container {
+                padding: 1rem;
+            }
+
+            .creation-card {
+                padding: 2rem;
+                border-radius: 16px;
+            }
+
+            .creation-title {
+                font-size: 1.75rem;
+            }
+        }
+
+        .floating-bg {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            background: linear-gradient(135deg, rgba(79, 172, 254, 0.03) 0%, rgba(0, 242, 254, 0.03) 100%);
+            border-radius: 50%;
+            top: -100px;
+            right: -100px;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+<div class="creation-container" layout:fragment="content1">
+    <div class="creation-card">
+        <div class="floating-bg"></div>
+
+        <h1 class="creation-title">Create New Item</h1>
+        <p class="creation-subtitle">Add a fresh product to your inventory</p>
+
+        <form th:action="@{/admin/saveProduct}" method="post">
+            <div class="input-group">
+                <label for="name" class="input-label">Item Designation</label>
+                <div style="position: relative;">
+                    <input type="text"
+                           class="form-control input-field"
+                           id="name"
+                           name="name"
+                           th:value="${product.name}"
+                           placeholder="Product identifier">
+                </div>
+                <small class="error-message" th:errors="${product.name}"></small>
+            </div>
+
+            <div class="input-group">
+                <label for="price" class="input-label">Value Point</label>
+                <div style="position: relative;">
+                    <input type="number"
+                           class="form-control input-field"
+                           id="price"
+                           name="price"
+                           th:value="${product.price}"
+                           placeholder="Monetary worth"
+                           step="0.01">
+                </div>
+                <small class="error-message" th:errors="${product.price}"></small>
+            </div>
+
+            <div class="input-group">
+                <label for="quantity" class="input-label">Available Units</label>
+                <div style="position: relative;">
+                    <input type="number"
+                           class="form-control input-field"
+                           id="quantity"
+                           name="quantity"
+                           th:value="${product.quantity}"
+                           placeholder="Stock quantity">
+                </div>
+                <small class="error-message" th:errors="${product.quantity}"></small>
+            </div>
+
+            <div class="btn-container">
+                <button type="submit" class="creation-btn">
+                    Create Item
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+</body>
+</html>

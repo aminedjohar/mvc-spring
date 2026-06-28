@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout1}">
+<head>
+    <meta charset="UTF-8">
+    <title>Modify Item</title>
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.5/css/bootstrap.min.css}">
+    <style>
+        body {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        .minimal-container {
+            max-width: 480px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        .minimal-card {
+            background: white;
+            border: none;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            padding: 2.5rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .minimal-title {
+            font-size: 1.75rem;
+            font-weight: 300;
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 2rem;
+            letter-spacing: -0.5px;
+        }
+
+        .minimal-label {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #495057;
+            margin-bottom: 0.5rem;
+            display: block;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .minimal-input {
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            padding: 0.875rem 1rem;
+            font-size: 1rem;
+            transition: all 0.2s ease;
+            background: #fafafa;
+        }
+
+        .minimal-input:focus {
+            border-color: #6c757d;
+            box-shadow: 0 0 0 3px rgba(108, 117, 125, 0.1);
+            background: white;
+            outline: none;
+        }
+
+        .minimal-btn {
+            background: linear-gradient(135deg, #495057 0%, #343a40 100%);
+            border: none;
+            border-radius: 8px;
+            padding: 0.875rem 2rem;
+            font-weight: 500;
+            color: white;
+            transition: all 0.2s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-size: 0.875rem;
+        }
+
+        .minimal-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(73, 80, 87, 0.3);
+            background: linear-gradient(135deg, #343a40 0%, #495057 100%);
+        }
+
+        .field-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .error-text {
+            color: #dc3545;
+            font-size: 0.8rem;
+            margin-top: 0.25rem;
+        }
+
+        .btn-container {
+            text-align: center;
+            margin-top: 2rem;
+        }
+    </style>
+</head>
+<body>
+<div class="minimal-container" layout:fragment="content1">
+    <div class="minimal-card">
+        <h1 class="minimal-title">Modify Item Details</h1>
+
+        <form th:action="@{/admin/updateProduct}" method="post">
+            <input type="hidden" name="id" th:value="${product.id}"/>
+
+            <div class="field-group">
+                <label for="name" class="minimal-label">Item Title</label>
+                <input type="text"
+                       class="form-control minimal-input"
+                       id="name"
+                       name="name"
+                       th:value="${product.name}"
+                       placeholder="Product identifier">
+                <small class="error-text" th:errors="${product.name}"></small>
+            </div>
+
+            <div class="field-group">
+                <label for="price" class="minimal-label">Cost Amount</label>
+                <input type="number"
+                       class="form-control minimal-input"
+                       id="price"
+                       name="price"
+                       th:value="${product.price}"
+                       placeholder="Monetary value"
+                       step="0.01">
+                <small class="error-text" th:errors="${product.price}"></small>
+            </div>
+
+            <div class="field-group">
+                <label for="quantity" class="minimal-label">Stock Count</label>
+                <input type="number"
+                       class="form-control minimal-input"
+                       id="quantity"
+                       name="quantity"
+                       th:value="${product.quantity}"
+                       placeholder="Available units">
+                <small class="error-text" th:errors="${product.quantity}"></small>
+            </div>
+
+            <div class="btn-container">
+                <button type="submit" class="minimal-btn">Save Changes</button>
+            </div>
+        </form>
+    </div>
+</div>
+</body>
+</html>

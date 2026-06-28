@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout1}">
+<head>
+    <meta charset="UTF-8">
+    <title>Access Restricted</title>
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.5/css/bootstrap.min.css}">
+    <style>
+        .restricted-container {
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 3rem 1rem;
+            position: relative;
+        }
+
+        .restricted-card {
+            background: white;
+            border: none;
+            border-radius: 24px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            padding: 4rem 3rem;
+            text-align: center;
+            max-width: 550px;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .restricted-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+        }
+
+        .restricted-icon {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 2rem;
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            animation: pulse 2s infinite;
+        }
+
+        .restricted-icon::before {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background: white;
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .restricted-icon::after {
+            content: '!';
+            position: absolute;
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #ff6b6b;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 1;
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(255, 107, 107, 0.4);
+            }
+            70% {
+                box-shadow: 0 0 0 20px rgba(255, 107, 107, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(255, 107, 107, 0);
+            }
+        }
+
+        .restricted-title {
+            font-size: 2.5rem;
+            font-weight: 200;
+            color: #2c3e50;
+            margin-bottom: 1rem;
+            letter-spacing: -1px;
+        }
+
+        .restricted-subtitle {
+            font-size: 1.1rem;
+            color: #6c757d;
+            margin-bottom: 2.5rem;
+            font-weight: 400;
+            line-height: 1.6;
+        }
+
+        .restricted-description {
+            font-size: 0.95rem;
+            color: #868e96;
+            margin-bottom: 3rem;
+            line-height: 1.7;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .return-btn {
+            background: linear-gradient(135deg, #495057 0%, #343a40 100%);
+            border: none;
+            border-radius: 12px;
+            padding: 1rem 2.5rem;
+            color: white;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .return-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.6s;
+        }
+
+        .return-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 35px rgba(73, 80, 87, 0.3);
+            background: linear-gradient(135deg, #343a40 0%, #495057 100%);
+            color: white;
+            text-decoration: none;
+        }
+
+        .return-btn:hover::before {
+            left: 100%;
+        }
+
+        .return-btn:active {
+            transform: translateY(-1px);
+        }
+
+        .floating-shapes {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .shape {
+            position: absolute;
+            opacity: 0.05;
+        }
+
+        .shape-1 {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+            border-radius: 50%;
+            top: 10%;
+            left: 10%;
+            animation: float 20s infinite ease-in-out;
+        }
+
+        .shape-2 {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #495057 0%, #343a40 100%);
+            border-radius: 20px;
+            top: 70%;
+            right: 15%;
+            animation: float 25s infinite ease-in-out reverse;
+        }
+
+        .shape-3 {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+            border-radius: 30px;
+            bottom: 20%;
+            left: 20%;
+            animation: float 18s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            33% { transform: translateY(-30px) rotate(120deg); }
+            66% { transform: translateY(30px) rotate(240deg); }
+        }
+
+        @media (max-width: 768px) {
+            .restricted-card {
+                padding: 3rem 2rem;
+                margin: 1rem;
+            }
+
+            .restricted-title {
+                font-size: 2rem;
+            }
+
+            .restricted-icon {
+                width: 80px;
+                height: 80px;
+            }
+
+            .restricted-icon::after {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="restricted-container" layout:fragment="content1">
+    <div class="floating-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+
+    <div class="restricted-card">
+        <div class="restricted-icon"></div>
+
+        <h1 class="restricted-title">Access Restricted</h1>
+        <p class="restricted-subtitle">Authorization Required</p>
+        <p class="restricted-description">
+            The content you're trying to access requires elevated permissions.
+            Please contact your administrator or return to a permitted area.
+        </p>
+
+        <a href="/" class="return-btn">Return Home</a>
+    </div>
+</div>
+</body>
+</html>

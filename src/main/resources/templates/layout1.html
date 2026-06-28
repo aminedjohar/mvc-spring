@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity3">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard</title>
+  <link rel="stylesheet" type="text/css" th:href="@{/webjars/bootstrap/5.3.5/css/bootstrap.min.css}">
+  <script th:src="@{/webjars/bootstrap/5.3.5/js/bootstrap.bundle.min.js}"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .minimal-navbar {
+      background: rgba(255, 255, 255, 0.95) !important;
+      backdrop-filter: blur(20px);
+      border: none;
+      box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
+      padding: 1rem 0;
+    }
+
+    .minimal-brand {
+      font-weight: 300;
+      font-size: 1.5rem;
+      color: #2c3e50 !important;
+      text-decoration: none;
+      letter-spacing: -0.5px;
+      transition: all 0.2s ease;
+    }
+
+    .minimal-brand:hover {
+      color: #495057 !important;
+      transform: translateX(2px);
+    }
+
+    .minimal-nav-link {
+      color: #6c757d !important;
+      font-weight: 400;
+      text-transform: uppercase;
+      font-size: 0.875rem;
+      letter-spacing: 0.5px;
+      padding: 0.5rem 1rem !important;
+      transition: all 0.2s ease;
+      border-radius: 6px;
+    }
+
+    .minimal-nav-link:hover {
+      color: #495057 !important;
+      background: rgba(108, 117, 125, 0.1);
+    }
+
+    .minimal-dropdown-toggle {
+      background: linear-gradient(135deg, #495057 0%, #343a40 100%);
+      color: white !important;
+      border: none;
+      padding: 0.5rem 1rem !important;
+      border-radius: 20px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .minimal-dropdown-toggle:hover {
+      background: linear-gradient(135deg, #343a40 0%, #495057 100%);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 15px rgba(73, 80, 87, 0.3);
+    }
+
+    .minimal-dropdown-toggle::after {
+      display: none;
+    }
+
+    .minimal-dropdown-menu {
+      border: none;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+      border-radius: 8px;
+      padding: 0.5rem 0;
+      margin-top: 0.5rem;
+    }
+
+    .minimal-dropdown-item {
+      padding: 0.75rem 1.5rem;
+      color: #495057;
+      font-size: 0.875rem;
+      transition: all 0.2s ease;
+      border: none;
+      background: none;
+    }
+
+    .minimal-dropdown-item:hover {
+      background: #f8f9fa;
+      color: #343a40;
+    }
+
+    .main-content {
+      flex: 1;
+      padding: 2rem 0;
+    }
+
+    .minimal-footer {
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid rgba(0, 0, 0, 0.05);
+      padding: 1.5rem 0;
+      text-align: center;
+      color: #6c757d;
+      font-size: 0.875rem;
+    }
+
+    .navbar-toggler {
+      border: none;
+      padding: 0.25rem 0.5rem;
+    }
+
+    .navbar-toggler:focus {
+      box-shadow: none;
+    }
+
+    .navbar-toggler-icon {
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%2873, 80, 87, 0.75%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+    }
+
+    @media (max-width: 991.98px) {
+      .minimal-navbar {
+        padding: 0.75rem 0;
+      }
+
+      .navbar-collapse {
+        margin-top: 1rem;
+        padding-top: 1rem;
+        border-top: 1px solid rgba(0, 0, 0, 0.05);
+      }
+    }
+  </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg minimal-navbar">
+  <div class="container-fluid">
+    <a class="minimal-brand" href="/user/index">Workspace</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link minimal-nav-link" th:href="@{/user/index}">Catalog</a>
+        </li>
+      </ul>
+      <ul class="navbar-nav">
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle minimal-dropdown-toggle" href="#" id="navbarDropdown2" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            <span sec:authentication="name"></span>
+          </a>
+          <ul class="dropdown-menu minimal-dropdown-menu" aria-labelledby="navbarDropdown">
+            <li><a class="dropdown-item minimal-dropdown-item" th:href="@{/logout}">Sign Out</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="main-content" layout:fragment="content1">
+</div>
+
+<footer class="minimal-footer">
+  <div class="container">
+    <p>&copy; 2025 Management System. Streamlined for efficiency.</p>
+  </div>
+</footer>
+
+</body>
+</html>
